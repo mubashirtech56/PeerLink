@@ -56,3 +56,6 @@ htmlcov/
 # Logs & Temporary files
 *.log
 *.tmp
+
+# PeerLink received files
+received_files/
