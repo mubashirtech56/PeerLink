@@ -3,6 +3,7 @@ import threading
 import time
 
 from src.application.message import CHAT, MessageError, createmessage, parsemessage
+from src.application.file_transfer import defaulttransfer, sendfile
 from src.transport.tcp.framing import ConnectionClosedError, FrameTooLargeError
 from src.transport.tcp.tcp_client import PeerRegistry, connecttopeer
 from src.transport.tcp.tcp_server import startserver
@@ -142,14 +143,22 @@ def tryconnect(app,host,portText):
         print("[chat]",e)
 
 
+def sendfiletoall(app,path):
+    peers=app.getallpeers()
+    if len(peers)==0:
+        print("[chat] no peers connected, use /connect HOST PORT")
+    for peer in peers:
+        sendfile(peer,path)
+
+
 def main():
     if len(sys.argv)<3 or not sys.argv[2].isdigit():
         print("usage: python -m src.application.chat NAME PORT [HOST PORT]")
         return
-    app=ChatApp(sys.argv[1],int(sys.argv[2]))
+    app=ChatApp(sys.argv[1],int(sys.argv[2]),"0.0.0.0",None,defaulttransfer.handlemessage)
     if len(sys.argv)>=5:
         tryconnect(app,sys.argv[3],sys.argv[4])
-    print("Type a message to send it to all peers. Commands: /peers, /connect HOST PORT, /quit")
+    print("Type a message to send it to all peers. Commands: /peers, /connect HOST PORT, /sendfile PATH, /quit")
     while True:
         try:
             line=input()
@@ -172,6 +181,12 @@ def main():
                 print("usage: /connect HOST PORT")
             else:
                 tryconnect(app,parts[1],parts[2])
+        elif line=="/sendfile" or line.startswith("/sendfile "):
+            path=line[len("/sendfile"):].strip().strip('"')
+            if path=="":
+                print("usage: /sendfile PATH")
+            else:
+                sendfiletoall(app,path)
         else:
             count=app.sendtoall(line)
             if count==0:
