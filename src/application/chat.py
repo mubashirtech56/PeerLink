@@ -2,8 +2,9 @@ import sys
 import threading
 import time
 
-from src.application.message import CHAT, MessageError, createmessage, parsemessage
+from src.application.message import CHAT, CONNECT_REQUEST, CONNECT_ACCEPT, CONNECT_REJECT, MessageError, createmessage, parsemessage
 from src.application.file_transfer import defaulttransfer, sendfile
+from src.discovery.broadcast import UDPBroadcastDiscovery
 from src.transport.tcp.framing import ConnectionClosedError, FrameTooLargeError
 from src.transport.tcp.tcp_client import PeerRegistry, connecttopeer
 from src.transport.tcp.tcp_server import startserver
@@ -65,8 +66,16 @@ class ChatApp:
         self.onChat=onChat
         self.otherHandler=otherHandler
         self.registry=PeerRegistry()
+        self.pending_requests={}
+        self.allowed_peers=set()
         self.server=startserver(host,port,self.handlemessage)
         self.port=self.server.port
+        self.discovery=UDPBroadcastDiscovery(
+            username=name,
+            tcp_port=self.port,
+            udp_port=5001,
+        )
+        self.discovery.start()
 
     def connect(self,host,port):
         peer=connecttopeer(host,port)
@@ -99,14 +108,27 @@ class ChatApp:
             if self.onChat!=None:
                 self.onChat(line)
             showline(line)
+        elif msgType==CONNECT_REQUEST:
+            requester=payload.decode("utf-8","replace")
+            self.pending_requests[requester]=peer
+            print("[chat] connection request from",requester,"- use /accept",requester,"or /reject",requester)
+        elif msgType==CONNECT_ACCEPT:
+            requester=payload.decode("utf-8","replace")
+            self.allowed_peers.add(peer)
+            print("[chat]",requester,"accepted your connection")
+        elif msgType==CONNECT_REJECT:
+            print("[chat]",payload.decode("utf-8","replace"),"rejected your connection")
         elif self.otherHandler!=None:
             self.otherHandler(peer,msgType,payload)
 
     def getallpeers(self):
-        peers=self.server.getpeers()
+        peers=[]
+        for peer in self.server.getpeers():
+            if peer in self.allowed_peers:
+                peers.append(peer)
         for name in self.registry.getnames():
             peer=self.registry.get(name)
-            if peer!=None:
+            if peer!=None and peer in self.allowed_peers:
                 peers.append(peer)
         return peers
 
@@ -129,8 +151,49 @@ class ChatApp:
         return count
 
     def stop(self):
+        self.discovery.stop()
         self.server.stop()
         self.registry.closeall()
+
+    def getonlinepeers(self):
+        peers=[]
+        for peer_id,info in self.discovery.get_peers().items():
+            peers.append((peer_id,info))
+        return peers
+
+    def requestconnection(self,username):
+        matches=[]
+        for peer_id,info in self.discovery.get_peers().items():
+            if info.get("username")==username:
+                matches.append(info)
+        if len(matches)==0:
+            print("[chat] no online peer named",username)
+            return
+        info=matches[0]
+        try:
+            peer=self.connect(info["ip"],int(info["tcp_port"]))
+            peer.send(createmessage(CONNECT_REQUEST,self.name))
+            print("[chat] request sent to",username,"; waiting for acceptance")
+        except Exception as e:
+            print("[chat] could not request",username+":",e)
+
+    def acceptrequest(self,username):
+        peer=self.pending_requests.pop(username,None)
+        if peer==None:
+            print("[chat] no pending request from",username)
+            return
+        self.allowed_peers.add(peer)
+        peer.send(createmessage(CONNECT_ACCEPT,self.name))
+        print("[chat] accepted",username)
+
+    def rejectrequest(self,username):
+        peer=self.pending_requests.pop(username,None)
+        if peer==None:
+            print("[chat] no pending request from",username)
+            return
+        peer.send(createmessage(CONNECT_REJECT,self.name))
+        peer.close()
+        print("[chat] rejected",username)
 
 
 def tryconnect(app,host,portText):
@@ -138,7 +201,8 @@ def tryconnect(app,host,portText):
         print("[chat] port must be a number")
         return
     try:
-        app.connect(host,int(portText))
+        peer=app.connect(host,int(portText))
+        app.allowed_peers.add(peer)
     except ConnectionError as e:
         print("[chat]",e)
 
@@ -158,7 +222,7 @@ def main():
     app=ChatApp(sys.argv[1],int(sys.argv[2]),"0.0.0.0",None,defaulttransfer.handlemessage)
     if len(sys.argv)>=5:
         tryconnect(app,sys.argv[3],sys.argv[4])
-    print("Type a message to send it to all peers. Commands: /peers, /connect HOST PORT, /sendfile PATH, /quit")
+    print("Type a message to send it to all peers. Commands: /online, /request NAME, /accept NAME, /reject NAME, /peers, /connect HOST PORT, /sendfile PATH, /quit")
     while True:
         try:
             line=input()
@@ -175,6 +239,24 @@ def main():
                 print("[chat] no peers connected")
             for name in names:
                 print("  ",name)
+        elif line=="/online":
+            online=app.getonlinepeers()
+            if len(online)==0:
+                print("[chat] no peers found")
+            for peer_id,info in online:
+                print("  "+info["username"]+" - "+info["ip"]+":"+str(info["tcp_port"])+" ("+peer_id+")")
+        elif line.startswith("/request "):
+            username=line[len("/request "):].strip()
+            if username=="":
+                print("usage: /request NAME")
+            else:
+                app.requestconnection(username)
+        elif line.startswith("/accept "):
+            username=line[len("/accept "):].strip()
+            app.acceptrequest(username)
+        elif line.startswith("/reject "):
+            username=line[len("/reject "):].strip()
+            app.rejectrequest(username)
         elif line.startswith("/connect"):
             parts=line.split()
             if len(parts)!=3:
