@@ -11,7 +11,7 @@
 
 | Member | Role | Primary Branch |
 |--------|------|----------------|
-| Muhammad Hamza | Protocol Design & Reliable UDP | `feature/protocol-design` / `feature/reliable-udp` |
+| Muhammad Hamza | Reliable UDP & PySide6 GUI | `feature/protocol-design` / `feature/reliable-udp` / `feature/pyside6-gui` |
 | Hamid Khan | TCP Chat & File Transfer | `feature/tcp-transfer` |
 | Mubashir Ali | Peer Discovery & NAT Traversal | `feature/peer-discovery` |
 | Muhammad Ibrahim Khalil | Network Experiments & Wireshark | `feature/network-experiments` |
@@ -21,7 +21,7 @@
 
 ## Member 1: Muhammad Hamza
 
-**Role:** Protocol Design and Reliable UDP
+**Role:** Protocol Design, Reliable UDP, and PySide6 GUI
 
 **Responsibilities:**
 - Define the UDP header format and packet structure.
@@ -34,16 +34,26 @@
 - Implement adaptive timeout using RFC 6298.
 - Write unit tests for UDP and reliability.
 - Share the protocol specification with all members before parallel development starts.
+- Build the desktop GUI using PySide6 in a new GUI module; keep the existing chat, transfer, and discovery modules as service/API owners.
+- Provide a peer list with online/offline state and request, accept, and reject actions.
+- Provide chat history/input, file selection and send controls, transfer progress/status, and clear connection/error feedback.
+- Keep network I/O off the Qt UI thread and communicate results back through Qt signals or another thread-safe Qt mechanism.
+- Add a GUI launcher through `src/main.py`, document installation/startup, and coordinate integration contracts with Hamid and Mubashir.
+- Add focused tests for GUI logic where practical and capture a working application screenshot for the presentation.
 
 **Files Owned:**
 - `docs/protocol-specification.md`
 - `src/transport/udp/`
 - `tests/test_udp.py`
 - `tests/test_reliability.py`
+- `src/main.py`
+- New `src/application/gui/` package or equivalent PySide6 GUI module
+- `screenshots/application/`
 
 **Branches:**
 - `feature/protocol-design`
 - `feature/reliable-udp` (after protocol design is merged)
+- `feature/pyside6-gui`
 
 ---
 
@@ -59,6 +69,10 @@
 - Implement chunked file transfer with integrity checks.
 - Run Nagle algorithm experiments.
 - Test with multiple peers.
+- Add automated TCP framing, connection, chat, and file-transfer tests, including empty/large files, interrupted transfer/resume, and SHA-256 mismatch/error handling.
+- Document the TCP/file-transfer API and GUI integration contract; coordinate interface changes with Hamza.
+- Save Nagle experiment settings and measured results so the comparison is reproducible.
+- Provide a multi-peer demo checklist and verify clean shutdown/error handling.
 
 **Files Owned:**
 - `src/transport/tcp/`
@@ -85,6 +99,9 @@
 - Implement UDP hole punching.
 - Test on Wi-Fi and mobile hotspot.
 - Document NAT limitations and traversal results.
+- Document and test the discovery-to-chat API used by the GUI; coordinate peer identifiers, addresses, online state, and request/approval behavior with Hamza.
+- Test discovery on separate physical devices on the same LAN, then test cross-network/NAT behavior where available; record environment and limitations.
+- Provide repeatable steps for starting discovery/rendezvous services and interpreting failures.
 
 **Files Owned:**
 - `src/discovery/broadcast.py`
@@ -112,6 +129,10 @@
 - Analyze retransmissions and packet behavior.
 - Save results as CSV and PCAP files.
 - Capture and organize Wireshark screenshots.
+- Record OS, interface, topology, tool versions, commands, scenario settings, and run duration for every experiment.
+- Include repeated runs and label units/conditions in CSV files; retain raw results alongside any processed data.
+- Capture a baseline before impaired-network scenarios and clearly distinguish measured results from reference/expected values.
+- Verify captures include the relevant PeerLink traffic and annotate key packets, retransmissions, and observed limitations.
 
 **Files Owned:**
 - `experiments/baseline/`
@@ -139,6 +160,10 @@
 - Generate Matplotlib graphs.
 - Prepare the final report.
 - Prepare the final demonstration.
+- Validate metric calculations against small hand-checkable examples and document formulas, units, and assumptions.
+- Make analysis scripts accept documented input files and produce reproducible CSV/graph outputs with labels, legends, and scenario names.
+- Tie every graph and conclusion to an experiment result; do not report values without source data.
+- Coordinate the presentation outline and demo sequence with all members; include completed evidence and clearly label pending features.
 
 **Files Owned:**
 - `analysis/utilization.py`
@@ -226,7 +251,9 @@ The **protocol specification must be completed first**. Hamza should share the p
 - [ ] TCP unit tests with automated assertions
 - [ ] File-transfer unit tests with automated assertions
 - [ ] Nagle algorithm experiment
-- [ ] GUI integration
+- [ ] PySide6 GUI implemented by Hamza with peer list, chat, connection approvals, file sending, transfer status, and error states
+- [ ] GUI launcher, dependency/setup instructions, and application screenshot added
+- [ ] GUI verified on the target Windows environment and demonstrated with two peers
 - [ ] Test with multiple peers
 
 **Presentation focus:** TCP framing, chat flow, file transfer, SHA-256 verification, resume behavior, connection approval.
@@ -245,7 +272,8 @@ The **protocol specification must be completed first**. Hamza should share the p
 - [x] Architecture and NAT documentation
 - [ ] Cross-network/NAT traversal evidence on two physical devices
 - [ ] Wi-Fi and mobile-hotspot test report with limitations
-- [ ] Final GUI peer-list integration
+- [ ] Validate discovery and connection approval on two physical devices and record test environment/results
+- [ ] Confirm GUI-facing discovery/API contract with Hamza; do not duplicate GUI implementation
 
 **Presentation focus:** Discovery packets, broadcast/multicast comparison, NAT types, rendezvous signaling, hole-punching sequence.
 
@@ -253,17 +281,17 @@ The **protocol specification must be completed first**. Hamza should share the p
 
 ### Muhammad Ibrahim Khalil — Network Experiments & Wireshark
 
-- [ ] LAN baseline environment prepared and documented
+- [ ] LAN baseline environment prepared and documented with topology, interfaces, tool versions, commands, and run metadata
 - [ ] `tc netem` typical-internet scenario completed
 - [ ] Poor-mobile-network scenario completed
 - [ ] Severe-network scenario completed
 - [ ] `iperf3` measurements saved
 - [ ] `ping` measurements saved
 - [ ] Packet-loss and retransmission analysis completed
-- [ ] CSV results saved under `experiments/results/`
-- [ ] PCAP files saved under the experiment folders
-- [ ] Wireshark screenshots saved under `screenshots/wireshark/`
-- [ ] Application screenshots saved under `screenshots/application/`
+- [ ] Repeated, labeled CSV results saved under `experiments/results/` with raw data retained
+- [ ] PCAP files saved under the experiment folders and checked for relevant PeerLink traffic
+- [ ] Annotated Wireshark screenshots saved under `screenshots/wireshark/`
+- [ ] Application screenshots coordinated with Hamza and saved under `screenshots/application/`
 
 **Presentation focus:** Testbed, network conditions, TCP/UDP captures, retransmissions, packet behavior, screenshots.
 
@@ -271,19 +299,15 @@ The **protocol specification must be completed first**. Hamza should share the p
 
 ### Muhammad Taha Rizwan — Performance Analysis & Final Report
 
-- [ ] RTT calculation implemented
-- [ ] Jitter calculation implemented
-- [ ] Throughput calculation implemented
-- [ ] Goodput calculation implemented
-- [ ] Packet-loss calculation implemented
-- [ ] Link-utilization calculation implemented
-- [ ] Theoretical utilization calculated
-- [ ] Measured versus theoretical comparison completed
-- [ ] Matplotlib graphs generated
-- [ ] Experimental CSV data collected
-- [ ] Final written report prepared
-- [ ] Final demonstration plan prepared
-- [ ] Presentation slides prepared
+- [ ] RTT and jitter calculations implemented and checked against hand-calculated examples
+- [ ] Throughput, goodput, and packet-loss calculations implemented with documented units/definitions
+- [ ] Measured and theoretical link utilization implemented with assumptions documented
+- [ ] Analysis reads Ibrahim's documented CSV format and handles missing/invalid data clearly
+- [ ] Labeled Matplotlib graphs generated from committed experiment data
+- [ ] Measured-versus-theoretical comparison and written interpretation completed
+- [ ] Final report includes methods, results, limitations, and references to committed evidence
+- [ ] Presentation slides prepared from the verified checklist, with each section attributed to its owner
+- [ ] Live demo plan includes startup, two-peer discovery/approval, chat, file transfer, and fallback screenshots/video evidence
 
 **Presentation focus:** Metrics, formulas, graphs, measured/theoretical utilization, conclusions, live demonstration.
 
@@ -296,11 +320,11 @@ The **protocol specification must be completed first**. Hamza should share the p
 - [x] Peer discovery/chat request feature merged into `develop`
 - [x] Existing discovery tests pass
 - [ ] Reliable UDP work integrated
-- [ ] GUI integrated
+- [ ] PySide6 GUI integrated and verified with the TCP chat/file-transfer APIs
 - [ ] Final application entry point and launcher completed
 - [ ] Network experiment evidence completed
 - [ ] Performance analysis completed
-- [ ] Final demonstration rehearsal completed
+- [ ] Final demonstration rehearsal completed with a tested backup path if LAN/firewall behavior blocks the live demo
 - [ ] Final stable release merged from `develop` to `main`
 
 ### Presentation Ownership Summary
@@ -308,6 +332,7 @@ The **protocol specification must be completed first**. Hamza should share the p
 | Section | Primary Presenter | Supporting Evidence |
 |---------|-------------------|---------------------|
 | Problem and architecture | Mubashir Ali | `docs/architecture.md` |
+| PySide6 GUI | Muhammad Hamza | GUI source, two-peer demo, `screenshots/application/` |
 | TCP design and chat | Hamid Khan | `src/transport/tcp/`, `src/application/chat.py` |
 | File transfer | Hamid Khan | `src/application/file_transfer.py` |
 | Reliable UDP design | Muhammad Hamza | `docs/protocol-specification.md`, `src/transport/udp/` |

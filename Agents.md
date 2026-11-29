@@ -63,7 +63,8 @@ Current verified status:
   online-peer discovery, and connection approval are implemented.
 - UDP reliable transport implementation remains incomplete.
 - Automated TCP, file-transfer, UDP, and reliability test coverage remains incomplete.
-- GUI integration remains incomplete.
+- Hamza owns the pending PySide6 GUI and launcher, integrating peer discovery/approval, chat, file sending, and transfer/error status without blocking the UI thread.
+- GUI setup instructions, two-peer verification, and application screenshots remain pending.
 - Network experiments, CSV and PCAP results, and Wireshark screenshots remain incomplete.
 - RTT, jitter, throughput, goodput, utilization, graphs, report, and slides remain incomplete.
 
@@ -78,7 +79,7 @@ When preparing project presentation material:
 2. Present only completed features as demonstrated functionality.
 3. Present remaining items clearly as pending work, not as completed work.
 4. Attribute each demo and evidence item to the assigned team member.
-5. Include GUI, reliable UDP, experiments, Wireshark captures, analysis graphs,
+5. Include the PySide6 GUI, reliable UDP, experiments, Wireshark captures, analysis graphs,
    final report, and live demonstration under remaining work until evidenced.
 6. Update the checklist before creating presentation slides or a final report.
 
