@@ -147,23 +147,41 @@ sequenceDiagram
 
 ## 4. Empirical Testing & Network Scenarios
 
-During testing across different network environments:
+Physical cross-network evidence is tracked separately from unit/integration tests.
+
+Use `src/discovery/physical_nat_test.py` for a repeatable two-device run:
+
+```bash
+# Public/reachable rendezvous host
+python -m src.discovery.physical_nat_test server --port 5004
+
+# Start one peer on each physical device
+python -m src.discovery.physical_nat_test peer --peer-id peer-a --username DeviceA --server-host <SERVER_PUBLIC_IP> --target-peer-id peer-b --output nat-peer-a.json
+python -m src.discovery.physical_nat_test peer --peer-id peer-b --username DeviceB --server-host <SERVER_PUBLIC_IP> --target-peer-id peer-a --output nat-peer-b.json
+```
+
+Start both peer commands together. The runner reports registration, the mapped reflexive endpoint, target endpoint, connection signaling, elapsed time, punch success/failure, and a machine-readable JSON evidence file.
+
+Record the physical run using `docs/cross-network-nat-evidence-template.md`. Evidence remains required for:
+- separate physical devices on the same LAN;
+- cross-network Wi-Fi to mobile-hotspot testing;
+- rendezvous registration and endpoint exchange;
+- simultaneous UDP `PUNCH_SYN`/`PUNCH_ACK` traffic;
+- firewall, CGNAT, symmetric-NAT, or relay limitations.
+
+The following scenarios describe expected behavior; they are not presentation claims until supported by committed JSON, PCAP, screenshots, and an environment report:
 
 ### Scenario 1: Same Local Wi-Fi Subnet
-- **Result:** Both Broadcast and Multicast discovery succeed within < 50ms.
-- **Direct P2P:** Instant socket connectivity over private IPs without requiring Rendezvous mediation.
+- Expected: Broadcast and multicast discovery succeed on the same subnet.
+- Physical LAN evidence: Pending.
 
 ### Scenario 2: Wi-Fi to Mobile Hotspot (Cone NAT to Cone NAT)
-- **Result:**
-  1. Broadcast fails across distinct networks.
-  2. Both peers successfully register with the Rendezvous Server.
-  3. Simultaneous UDP hole punching succeeds within 1-2 probe packets.
-  4. Sustained direct P2P socket communication confirmed with bidirectional ACK responses.
+- Expected: Broadcast fails across routed networks, rendezvous registration succeeds, and simultaneous UDP hole punching may succeed.
+- Physical cross-network evidence: Pending.
 
-### Scenario 3: Mobile Hotspot with CGNAT (Carrier-Grade NAT) / Symmetric NAT
-- **Limitation Documented:**
-  - When mobile carriers deploy Symmetric NAT or Carrier-Grade NAT (CGNAT) with port-randomization, the public port assigned by NAT for traffic towards the Rendezvous Server differs from the port assigned when sending probes towards Peer B.
-  - In Symmetric NAT topologies, hole punching requires port prediction techniques or fallback to relay servers (TURN).
+### Scenario 3: Mobile Hotspot with CGNAT or Symmetric NAT
+- Limitation: CGNAT/symmetric mapping behavior may use destination-dependent ports, making direct hole punching fail.
+- Physical limitation evidence: Pending; relay/TURN support is required for a robust fallback.
 
 ---
 
