@@ -1,4 +1,3 @@
-
 # PeerLink AI Development Instructions
 
 ## Project Overview
@@ -52,19 +51,64 @@ application using TCP and UDP sockets.
 - Do not push or merge without permission.
 - Do not modify unrelated files.
 
+## Verified Project Status
+
+Before assigning or coding a task, read `docs/team-roles.md` and use
+its verified checklist rather than assuming that every responsibility is complete.
+
+Current verified status:
+
+- Peer discovery and NAT traversal are implemented.
+- TCP framing, chat, file transfer, SHA-256 integrity, resume support,
+  online-peer discovery, and connection approval are implemented.
+- UDP reliable transport implementation remains incomplete.
+- Automated TCP, file-transfer, UDP, and reliability test coverage remains incomplete.
+- GUI integration remains incomplete.
+- Network experiments, CSV and PCAP results, and Wireshark screenshots remain incomplete.
+- RTT, jitter, throughput, goodput, utilization, graphs, report, and slides remain incomplete.
+
+Do not mark a checklist item complete unless the implementation and evidence
+exist in the workspace or repository history.
+
+## Presentation and Documentation Tasks
+
+When preparing project presentation material:
+
+1. Use `docs/team-roles.md` as the master responsibility and progress checklist.
+2. Present only completed features as demonstrated functionality.
+3. Present remaining items clearly as pending work, not as completed work.
+4. Attribute each demo and evidence item to the assigned team member.
+5. Include GUI, reliable UDP, experiments, Wireshark captures, analysis graphs,
+   final report, and live demonstration under remaining work until evidenced.
+6. Update the checklist before creating presentation slides or a final report.
+
+## Git and Contribution Rules
+
+- Never commit directly to `main`.
+- Do not commit directly to `develop` unless the user explicitly confirms
+  that the task is a merge or documentation integration.
+- Work on the assigned feature branch.
+- Never switch, reset, rebase, force-push, merge, or delete branches without
+  explicit confirmation.
+- Never push or open a pull request without explicit confirmation.
+- Preserve unrelated work, including untracked files.
+- `main` remains the final stable branch and should receive reviewed work only.
+
 ## Coding Workflow
 
 Before coding:
-1. Understand the task.
-2. Inspect existing files.
-3. Identify dependencies.
-4. Explain the implementation plan.
+1. Ask which team member the user is.
+2. Ask what task they are working on.
+3. Read `docs/team-roles.md` and identify the assigned files.
+4. Check the current branch.
+5. Explain the implementation plan and confirm relevant files.
 
 After coding:
 1. Test the changes.
 2. Report modified files.
-3. Explain what was implemented.
-4. Mention any remaining issues.
+3. Explain important implementation details.
+4. Update the checklist in `docs/team-roles.md` when status changes.
+5. Mention remaining issues without assuming completion.
 
 ## Important
 

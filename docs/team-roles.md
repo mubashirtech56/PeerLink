@@ -189,3 +189,129 @@
 ## Important Note
 
 The **protocol specification must be completed first**. Hamza should share the packet format and function interfaces with all four other members before parallel development begins. This ensures all modules integrate cleanly into `develop`.
+
+---
+
+## Verified Project Status & Presentation Checklist
+
+**Status date:** November 29, 2026
+**Status basis:** Current `develop` branch, repository files, and `python -m unittest discover -s tests -p 'test_*.py'` (23 tests passing).
+
+### Muhammad Hamza — Protocol Design & Reliable UDP
+
+- [ ] UDP packet header format and packet structure implemented
+- [ ] Sequence numbers and acknowledgement rules defined
+- [ ] Stop-and-Wait ARQ implemented
+- [ ] Go-Back-N ARQ implemented
+- [ ] Selective Repeat ARQ implemented
+- [ ] Receiver window management implemented
+- [ ] RFC 6298 adaptive timeout implemented
+- [ ] UDP and reliability unit tests completed
+- [ ] Protocol specification finalized
+
+**Presentation focus:** Packet format, acknowledgement/state machines, retransmission behavior, UDP testing results.
+
+**Remaining:** All reliable UDP implementation and validation items above.
+
+### Muhammad Hamid Khan — TCP Chat & File Transfer
+
+- [x] TCP server and client setup
+- [x] Peer-to-peer connection handling
+- [x] Length-prefixed TCP framing
+- [x] Chat message exchange
+- [x] Chunked file transfer
+- [x] SHA-256 file integrity verification
+- [x] Resume support for partial transfers
+- [x] Online peer discovery and connection approval in chat
+- [ ] TCP unit tests with automated assertions
+- [ ] File-transfer unit tests with automated assertions
+- [ ] Nagle algorithm experiment
+- [ ] GUI integration
+- [ ] Test with multiple peers
+
+**Presentation focus:** TCP framing, chat flow, file transfer, SHA-256 verification, resume behavior, connection approval.
+
+**Remaining:** Test coverage, Nagle experiment, GUI, and multi-peer demonstration evidence.
+
+### Mubashir Ali — Peer Discovery & NAT Traversal
+
+- [x] UDP broadcast discovery implemented
+- [x] UDP multicast discovery implemented
+- [x] Rendezvous server/client implemented
+- [x] Public IP and port signaling implemented
+- [x] UDP hole punching implemented
+- [x] Discovery callback and stale-peer handling implemented
+- [x] Discovery unit and integration tests (`23/23` suite includes discovery tests)
+- [x] Architecture and NAT documentation
+- [ ] Cross-network/NAT traversal evidence on two physical devices
+- [ ] Wi-Fi and mobile-hotspot test report with limitations
+- [ ] Final GUI peer-list integration
+
+**Presentation focus:** Discovery packets, broadcast/multicast comparison, NAT types, rendezvous signaling, hole-punching sequence.
+
+**Remaining:** Capture and document real cross-network/NAT test evidence.
+
+### Muhammad Ibrahim Khalil — Network Experiments & Wireshark
+
+- [ ] LAN baseline environment prepared and documented
+- [ ] `tc netem` typical-internet scenario completed
+- [ ] Poor-mobile-network scenario completed
+- [ ] Severe-network scenario completed
+- [ ] `iperf3` measurements saved
+- [ ] `ping` measurements saved
+- [ ] Packet-loss and retransmission analysis completed
+- [ ] CSV results saved under `experiments/results/`
+- [ ] PCAP files saved under the experiment folders
+- [ ] Wireshark screenshots saved under `screenshots/wireshark/`
+- [ ] Application screenshots saved under `screenshots/application/`
+
+**Presentation focus:** Testbed, network conditions, TCP/UDP captures, retransmissions, packet behavior, screenshots.
+
+**Remaining:** Entire network-experiment and packet-capture workstream.
+
+### Muhammad Taha Rizwan — Performance Analysis & Final Report
+
+- [ ] RTT calculation implemented
+- [ ] Jitter calculation implemented
+- [ ] Throughput calculation implemented
+- [ ] Goodput calculation implemented
+- [ ] Packet-loss calculation implemented
+- [ ] Link-utilization calculation implemented
+- [ ] Theoretical utilization calculated
+- [ ] Measured versus theoretical comparison completed
+- [ ] Matplotlib graphs generated
+- [ ] Experimental CSV data collected
+- [ ] Final written report prepared
+- [ ] Final demonstration plan prepared
+- [ ] Presentation slides prepared
+
+**Presentation focus:** Metrics, formulas, graphs, measured/theoretical utilization, conclusions, live demonstration.
+
+**Remaining:** Analysis implementation, experimental data, graphs, report, and presentation preparation.
+
+### Shared Integration Status
+
+- [x] Discovery branch work merged into `develop`
+- [x] TCP chat and file-transfer branch work merged into `develop`
+- [x] Peer discovery/chat request feature merged into `develop`
+- [x] Existing discovery tests pass
+- [ ] Reliable UDP work integrated
+- [ ] GUI integrated
+- [ ] Final application entry point and launcher completed
+- [ ] Network experiment evidence completed
+- [ ] Performance analysis completed
+- [ ] Final demonstration rehearsal completed
+- [ ] Final stable release merged from `develop` to `main`
+
+### Presentation Ownership Summary
+
+| Section | Primary Presenter | Supporting Evidence |
+|---------|-------------------|---------------------|
+| Problem and architecture | Mubashir Ali | `docs/architecture.md` |
+| TCP design and chat | Hamid Khan | `src/transport/tcp/`, `src/application/chat.py` |
+| File transfer | Hamid Khan | `src/application/file_transfer.py` |
+| Reliable UDP design | Muhammad Hamza | `docs/protocol-specification.md`, `src/transport/udp/` |
+| Discovery and NAT traversal | Mubashir Ali | `src/discovery/`, `tests/test_discovery.py` |
+| Experiment setup and captures | Muhammad Ibrahim Khalil | `experiments/`, `screenshots/wireshark/` |
+| Metrics and graphs | Muhammad Taha Rizwan | `analysis/`, `src/monitoring/` |
+| Demonstration | Team | Working app, GUI, file transfer, and live network capture |
