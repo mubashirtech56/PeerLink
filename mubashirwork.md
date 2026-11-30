@@ -102,9 +102,11 @@ All assigned responsibilities for **Mubashir Ali** on the `feature/peer-discover
 - [x] Multicast Discovery (`src/discovery/multicast.py`)
 - [x] Rendezvous Server (`src/discovery/rendezvous_server.py`)
 - [x] UDP Hole Punching (`src/discovery/hole_punching.py`)
+- [x] Two-Device NAT Diagnostic Tool (`src/discovery/physical_nat_test.py`)
 - [x] Unit Test Suite (`tests/test_discovery.py` — 23 tests pass)
 - [x] Architecture & NAT Documentation (`docs/architecture.md`)
-- [x] Changes Log (`changesbymubashir.md`)
+- [x] GUI Discovery API Contract Confirmed with Hamza (GUI uses `ChatApp.discovery.get_peers()`; no discovery changes needed)
+- [x] Changes Log (`mubashirwork.md`)
 
 ---
 
@@ -122,4 +124,5 @@ All assigned responsibilities for **Mubashir Ali** on the `feature/peer-discover
 | 2026-11-14 | `src/discovery/hole_punching.py` | Implemented UDP Hole Punching engine and coordinated NAT traversal | Completed |
 | 2026-11-14 | `tests/test_discovery.py` | Added 4 unit tests for UDP Hole Punching | Completed (23/23 Pass) |
 | 2026-11-14 | `docs/architecture.md` | Authored comprehensive system architecture, NAT analysis, sequence diagrams, and port allocations | Completed |
-| 2026-11-14 | `changesbymubashir.md` | Finalized change tracker; all Mubashir modules 100% complete | Completed |
+| 2026-11-29 | `src/discovery/physical_nat_test.py` | Implemented repeatable two-device NAT traversal diagnostic runner | Completed |
+| 2026-11-30 | `docs/team-roles.md`, `mubashirwork.md` | Verified & documented GUI-facing discovery API contract with Hamza (`docs/gui-integration.md`) | Completed |

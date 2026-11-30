@@ -118,7 +118,14 @@ def run_peer(args) -> int:
             "port": client.mapped_port,
         }
 
-        target = client.get_peer(args.target_peer_id, timeout=args.lookup_timeout)
+        deadline = time.monotonic() + args.lookup_timeout
+        target = None
+        while time.monotonic() < deadline:
+            target = client.get_peer(args.target_peer_id, timeout=min(1.0, args.lookup_timeout))
+            if target:
+                break
+            time.sleep(0.3)
+
         if not target:
             result["error"] = "target peer not registered or not visible"
             print(json.dumps(result, indent=2))

@@ -273,7 +273,7 @@ The **protocol specification must be completed first**. Hamza should share the p
 - [ ] Cross-network/NAT traversal evidence on two physical devices
 - [ ] Wi-Fi and mobile-hotspot test report with limitations
 - [ ] Validate discovery and connection approval on two physical devices and record test environment/results
-- [ ] Confirm GUI-facing discovery/API contract with Hamza; do not duplicate GUI implementation
+- [x] Confirm GUI-facing discovery/API contract with Hamza; do not duplicate GUI implementation (verified: GUI integrates via ChatApp.discovery.get_peers() polling; no discovery code changes required)
 
 **Presentation focus:** Discovery packets, broadcast/multicast comparison, NAT types, rendezvous signaling, hole-punching sequence.
 
