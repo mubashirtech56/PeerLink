@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-11-30T01:54:22+00:00",
+  "role": "peer",
+  "peer_id": "peer-b",
+  "username": "PeerB_Local",
+  "server": "127.0.0.1:5004",
+  "target_peer_id": "peer-a",
+  "os_interface_ips": [
+    "192.168.18.34"
+  ],
+  "local_udp_port": 54629,
+  "registered": true,
+  "mapped_endpoint": {
+    "ip": "127.0.0.1",
+    "port": 54629
+  },
+  "target_endpoint": {
+    "ip": "127.0.0.1",
+    "port": 54630
+  },
+  "connection_request_sent": true,
+  "hole_punch_success": true,
+  "elapsed_seconds": 0.104,
+  "status": "success"
+}
