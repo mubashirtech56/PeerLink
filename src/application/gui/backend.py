@@ -253,14 +253,14 @@ class GuiChatApp(ChatApp):
     worker-thread method.
     """
 
-    def __init__(self, name, port, bridge, transfer, host="0.0.0.0"):
+    def __init__(self, name, port, bridge, transfer, host="0.0.0.0", rendezvous_server=None):
         self.bridge = bridge
         self.transfer = transfer
         self.peer_usernames = {}          # PeerConnection -> username
         self._names_lock = threading.Lock()
         self._local = threading.local()   # per worker thread: last connect() error
         try:
-            super().__init__(name, port, host, None, transfer.handlemessage)
+            super().__init__(name, port, host, None, transfer.handlemessage, rendezvous_server=rendezvous_server)
         except Exception:
             # e.g. discovery could not bind its UDP port after the TCP server started:
             # close the TCP server again so the port is not left open

@@ -106,6 +106,7 @@ All assigned responsibilities for **Mubashir Ali** on the `feature/peer-discover
 - [x] Unit Test Suite (`tests/test_discovery.py` — 23 tests pass)
 - [x] Architecture & NAT Documentation (`docs/architecture.md`)
 - [x] GUI Discovery API Contract Confirmed with Hamza (GUI uses `ChatApp.discovery.get_peers()`; no discovery changes needed)
+- [x] Rendezvous WAN Peer Discovery Integration (`src/discovery/broadcast.py`, `src/application/chat.py`, `src/application/gui/`)
 - [x] Changes Log (`mubashirwork.md`)
 
 ---
@@ -126,3 +127,4 @@ All assigned responsibilities for **Mubashir Ali** on the `feature/peer-discover
 | 2026-11-14 | `docs/architecture.md` | Authored comprehensive system architecture, NAT analysis, sequence diagrams, and port allocations | Completed |
 | 2026-11-29 | `src/discovery/physical_nat_test.py` | Implemented repeatable two-device NAT traversal diagnostic runner | Completed |
 | 2026-11-30 | `docs/team-roles.md`, `mubashirwork.md` | Verified & documented GUI-facing discovery API contract with Hamza (`docs/gui-integration.md`) | Completed |
+| 2026-11-30 | `src/discovery/broadcast.py`, `src/main.py`, `src/application/gui/`, `tests/test_discovery.py` | Integrated Rendezvous WAN discovery into discovery module and GUI with optional server parameter | Completed (24/24 Discovery, 45/45 Total Tests Pass) |

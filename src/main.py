@@ -27,6 +27,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m src.main", description="PeerLink desktop GUI")
     parser.add_argument("--name", help="display name (skips the startup dialog together with --port)")
     parser.add_argument("--port", type=int, help="TCP port to listen on")
+    parser.add_argument("--rendezvous", help="rendezvous server for WAN discovery (e.g. HOST:PORT)")
     parser.add_argument("--cli", action="store_true",
                         help="use the terminal chat instead: --cli NAME PORT [HOST PORT]")
     options = parser.parse_args(argv)
@@ -38,7 +39,7 @@ def main(argv=None):
         print("Install it with:  pip install -r requirements.txt")
         print("Or use the terminal chat:  python -m src.main --cli NAME PORT")
         return 1
-    return run_gui(options.name, options.port)
+    return run_gui(options.name, options.port, options.rendezvous)
 
 
 if __name__ == "__main__":

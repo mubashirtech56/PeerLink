@@ -29,12 +29,12 @@ QTextBrowser#chatView { background: #ffffff; }
 """
 
 
-def create_backend(name, port, bridge):
+def create_backend(name, port, bridge, rendezvous_server=None):
     transfer = GuiFileTransfer(bridge)
-    return GuiChatApp(name, port, bridge, transfer)
+    return GuiChatApp(name, port, bridge, transfer, rendezvous_server=rendezvous_server)
 
 
-def run_gui(name=None, port=None):
+def run_gui(name=None, port=None, rendezvous_server=None):
     """Show the startup dialog (skipped when a valid name and port are given) and the main window."""
     qt_app = QApplication.instance() or QApplication(sys.argv)
     qt_app.setApplicationName("PeerLink")
@@ -57,12 +57,13 @@ def run_gui(name=None, port=None):
                 continue
             name, port = name_ok, port_ok
         else:
-            dialog = StartupDialog(name or "", port or TCP_PORT, error_text or "")
+            dialog = StartupDialog(name or "", port or TCP_PORT, error_text or "", default_rendezvous=rendezvous_server or "")
             if dialog.exec() != QDialog.Accepted:
                 return 0
             name, port = dialog.name, dialog.port
+            rendezvous_server = dialog.rendezvous
         try:
-            backend = create_backend(name, port, bridge)
+            backend = create_backend(name, port, bridge, rendezvous_server=rendezvous_server)
         except OSError as e:
             error_text = "Could not start PeerLink on TCP port " + str(port) + ": " + str(e)
 

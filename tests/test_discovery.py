@@ -192,6 +192,49 @@ class TestUDPBroadcastDiscovery(unittest.TestCase):
             peer_a.stop()
             peer_b.stop()
 
+    def test_broadcast_discovery_with_rendezvous(self):
+        """Verify UDPBroadcastDiscovery integrates with RendezvousServer for WAN peer discovery."""
+        server_port = 59144
+        server = RendezvousServer(host="127.0.0.1", port=server_port, peer_timeout=10.0)
+        server.start()
+
+        # Register remote WAN peer on the rendezvous server
+        client_b = RendezvousClient(
+            peer_id="peer-wan-b",
+            username="Bob_WAN",
+            server_host="127.0.0.1",
+            server_port=server_port,
+            tcp_port=6001,
+            udp_port=6002,
+        )
+        self.assertIsNotNone(client_b.register())
+
+        discovery_a = UDPBroadcastDiscovery(
+            peer_id="peer-wan-a",
+            username="Alice_WAN",
+            broadcast_port=59145,
+            rendezvous_server=f"127.0.0.1:{server_port}",
+        )
+
+        try:
+            discovery_a.start()
+            # Wait for rendezvous loop to poll the registered peer
+            time.sleep(2.5)
+
+            peers = discovery_a.get_peers()
+            self.assertIn("peer-wan-b", peers)
+            self.assertEqual(peers["peer-wan-b"]["username"], "Bob_WAN")
+            self.assertEqual(peers["peer-wan-b"]["source"], "wan")
+            self.assertEqual(peers["peer-wan-b"]["tcp_port"], 6001)
+        finally:
+            discovery_a.stop()
+            try:
+                client_b.deregister()
+                client_b.sock.close()
+            except Exception:
+                pass
+            server.stop()
+
 
 class TestUDPMulticastDiscovery(unittest.TestCase):
     """Test suite for UDPMulticastDiscovery."""

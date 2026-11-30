@@ -61,7 +61,7 @@ def receivemessage():
 
 
 class ChatApp:
-    def __init__(self,name,port,host="0.0.0.0",onChat=None,otherHandler=None):
+    def __init__(self,name,port,host="0.0.0.0",onChat=None,otherHandler=None,rendezvous_server=None):
         self.name=name
         self.onChat=onChat
         self.otherHandler=otherHandler
@@ -74,6 +74,7 @@ class ChatApp:
             username=name,
             tcp_port=self.port,
             udp_port=5001,
+            rendezvous_server=rendezvous_server,
         )
         self.discovery.start()
 
