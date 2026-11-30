@@ -251,9 +251,9 @@ The **protocol specification must be completed first**. Hamza should share the p
 - [ ] TCP unit tests with automated assertions
 - [ ] File-transfer unit tests with automated assertions
 - [ ] Nagle algorithm experiment
-- [ ] PySide6 GUI implemented by Hamza with peer list, chat, connection approvals, file sending, transfer status, and error states
-- [ ] GUI launcher, dependency/setup instructions, and application screenshot added
-- [ ] GUI verified on the target Windows environment and demonstrated with two peers
+- [x] PySide6 GUI implemented by Hamza with peer list, chat, connection approvals, file sending, transfer status, and error states (`feature/pyside6-gui`, not yet merged)
+- [x] GUI launcher, dependency/setup instructions, and application screenshot added (`src/main.py`, README "Running the GUI", `screenshots/application/peerlink-gui-two-peers.png`)
+- [ ] GUI verified on the target Windows environment and demonstrated with two peers (verified on Windows 10 with two peers on one PC; two physical devices still pending — see `docs/gui-integration.md`)
 - [ ] Test with multiple peers
 
 **Presentation focus:** TCP framing, chat flow, file transfer, SHA-256 verification, resume behavior, connection approval.
