@@ -425,3 +425,41 @@ def get_peer_address(peer_id: str) -> Optional[Tuple[str, int]]:
     """Retrieve peer address from local memory table."""
     with _registry_lock:
         return _global_registry.get(peer_id)
+
+
+# ---------------------------------------------------------------------------
+# Main entry point – keeps the server alive when run as:
+#   python -m src.discovery.rendezvous_server --port 5004
+# ---------------------------------------------------------------------------
+if __name__ == "__main__":
+    import argparse
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s  %(levelname)-8s  %(message)s",
+    )
+
+    parser = argparse.ArgumentParser(
+        description="PeerLink UDP Rendezvous Server (WAN peer discovery)",
+    )
+    parser.add_argument("--host", default="0.0.0.0",
+                        help="IP to bind (default: 0.0.0.0 = all interfaces)")
+    parser.add_argument("--port", type=int, default=DEFAULT_RENDEZVOUS_PORT,
+                        help=f"UDP port (default: {DEFAULT_RENDEZVOUS_PORT})")
+    parser.add_argument("--peer-timeout", type=float, default=DEFAULT_PEER_EXPIRY,
+                        help=f"Seconds before a silent peer is pruned (default: {DEFAULT_PEER_EXPIRY})")
+    args = parser.parse_args()
+
+    server = RendezvousServer(host=args.host, port=args.port, peer_timeout=args.peer_timeout)
+    try:
+        server.start()
+        print(f"\n  ✓  Rendezvous server listening on {args.host}:{args.port}")
+        print(f"      Peers expire after {args.peer_timeout}s of silence.")
+        print(f"      Press Ctrl+C to stop.\n")
+        # Block the main thread so the process stays alive.
+        threading.Event().wait()
+    except KeyboardInterrupt:
+        print("\nShutting down …")
+    finally:
+        server.stop()
+        print("Server stopped.")
