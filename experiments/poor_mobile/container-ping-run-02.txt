@@ -1,0 +1,22 @@
+﻿PING peerlink-server-1d5adc25 (172.19.0.2) 56(84) bytes of data.
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=1 ttl=64 time=366 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=2 ttl=64 time=196 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=3 ttl=64 time=275 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=4 ttl=64 time=310 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=5 ttl=64 time=188 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=7 ttl=64 time=293 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=9 ttl=64 time=391 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=10 ttl=64 time=295 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=11 ttl=64 time=287 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=12 ttl=64 time=230 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=13 ttl=64 time=300 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=14 ttl=64 time=325 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=15 ttl=64 time=360 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=16 ttl=64 time=336 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=17 ttl=64 time=270 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=19 ttl=64 time=296 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=20 ttl=64 time=319 ms
+
+--- peerlink-server-1d5adc25 ping statistics ---
+20 packets transmitted, 17 received, 15% packet loss, time 19062ms
+rtt min/avg/max/mdev = 187.867/296.307/390.740/53.394 ms
