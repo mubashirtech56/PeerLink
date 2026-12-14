@@ -1,0 +1,5 @@
+﻿"scenario","runs","average_rtt_ms","average_jitter_ms","average_packet_loss_percent","average_received_mbps","total_retransmits"
+"baseline","3","0.164","0.084","0","3734.238","13010"
+"typical_internet","3","101.85","19.668","1.667","5.4","40"
+"poor_mobile","3","303.8","57.146","8.333","0.525","30"
+"severe","3","560.376","164.251","25","0.186","49"

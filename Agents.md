@@ -1,4 +1,4 @@
-# PeerLink AI Development Instructions
+# PeerLink Development Instructions
 
 ## Project Overview
 PeerLink is a peer-to-peer chat and file transfer
