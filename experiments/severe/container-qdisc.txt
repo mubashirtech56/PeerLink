@@ -1,0 +1,8 @@
+﻿client (peerlink-client-1d5adc25)
+qdisc netem 8001: root refcnt 9 limit 1000 delay 300ms  100ms loss 10% rate 1Mbit seed 5949012192460498941
+ Sent 12658606 bytes 8584 pkt (dropped 44, overlimits 0 requeues 0)
+ backlog 0b 0p requeues 0
+server (peerlink-server-1d5adc25)
+qdisc netem 8002: root refcnt 9 limit 1000 delay 300ms  100ms loss 10% rate 1Mbit seed 17610800626297948514
+ Sent 305333 bytes 4366 pkt (dropped 39, overlimits 0 requeues 0)
+ backlog 0b 0p requeues 0

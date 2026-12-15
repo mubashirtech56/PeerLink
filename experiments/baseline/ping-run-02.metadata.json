@@ -1,0 +1,14 @@
+﻿{
+    "scenario":  "baseline",
+    "run":  2,
+    "target":  "192.168.18.1",
+    "requested_samples":  30,
+    "parsed_samples":  30,
+    "timeout_ms":  2000,
+    "command":  "ping.exe -n 30 -w 2000 192.168.18.1",
+    "started_at_utc":  "2026-12-14T23:21:22.0207169Z",
+    "finished_at_utc":  "2026-12-14T23:21:51.3744991Z",
+    "exit_code":  0,
+    "raw_output":  "experiments\\baseline\\ping-run-02.txt",
+    "parsed_output":  "experiments\\results\\baseline-ping-run-02.csv"
+}
