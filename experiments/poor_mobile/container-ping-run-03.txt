@@ -1,0 +1,24 @@
+﻿PING peerlink-server-1d5adc25 (172.19.0.2) 56(84) bytes of data.
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=1 ttl=64 time=298 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=2 ttl=64 time=272 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=3 ttl=64 time=363 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=4 ttl=64 time=400 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=5 ttl=64 time=388 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=6 ttl=64 time=260 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=7 ttl=64 time=226 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=8 ttl=64 time=335 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=9 ttl=64 time=291 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=10 ttl=64 time=299 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=12 ttl=64 time=338 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=13 ttl=64 time=327 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=14 ttl=64 time=381 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=15 ttl=64 time=373 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=16 ttl=64 time=334 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=17 ttl=64 time=323 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=18 ttl=64 time=365 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=19 ttl=64 time=332 ms
+64 bytes from peerlink-server-1d5adc25.peerlink-netem-1d5adc25 (172.19.0.2): icmp_seq=20 ttl=64 time=255 ms
+
+--- peerlink-server-1d5adc25 ping statistics ---
+20 packets transmitted, 19 received, 5% packet loss, time 19010ms
+rtt min/avg/max/mdev = 226.017/324.251/399.926/47.323 ms

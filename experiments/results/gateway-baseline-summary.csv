@@ -1,0 +1,4 @@
+run,target,samples,replies,loss_percent,average_rtt_ms,mean_absolute_jitter_ms
+1,192.168.18.1,30,30,0,1.133,0.276
+2,192.168.18.1,30,30,0,1.033,0.069
+3,192.168.18.1,30,30,0,3.133,4.414
