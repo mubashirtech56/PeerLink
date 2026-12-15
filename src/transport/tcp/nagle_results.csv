@@ -1,0 +1,5 @@
+mode,pattern,count,size,mean_ms,median_ms,p95_ms,total_ms,python,date
+nagle_on,pingpong,200,64,0.043,0.036,0.083,8.710,3.13.5,2026-12-15 15:35:45
+nagle_on,burst,200,64,,,,4.783,3.13.5,2026-12-15 15:35:45
+nagle_off,pingpong,200,64,0.033,0.028,0.054,6.598,3.13.5,2026-12-15 15:35:45
+nagle_off,burst,200,64,,,,3.022,3.13.5,2026-12-15 15:35:45
